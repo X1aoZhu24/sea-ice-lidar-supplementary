@@ -1,0 +1,45 @@
+Sea-Ice LiDAR Waveform Viewer - User Guide
+=========================================
+
+1. Prepare the files
+- Make sure waveform_viewer.py and the BIN file you want to view are available on your computer.
+- Note the full paths to both files. Put paths in double quotation marks when they contain spaces or non-ASCII characters.
+
+2. Install the plotting dependency
+Open Command Prompt or PowerShell and run:
+
+    python -m pip install matplotlib
+
+If matplotlib is already installed, continue to the next step.
+
+3. Start the viewer
+Option 1: Run the script using its full path. Replace the BIN path below with the path to your data file:
+
+    python "C:\Path\To\waveform_viewer.py" "C:\Path\To\Your\Data.bin"
+
+Example (from the folder that contains the script and the BIN files):
+
+    python waveform_viewer.py 2026_12_09_16_15_02_10cm.bin
+
+Option 2: Change to the folder containing the script, then run it:
+
+In Command Prompt:
+
+    cd /d "C:\Path\To\Folder"
+    python waveform_viewer.py "C:\Path\To\Your\Data.bin"
+
+In PowerShell:
+
+    cd "C:\Path\To\Folder"
+    python .\waveform_viewer.py "C:\Path\To\Your\Data.bin"
+
+4. View the waveforms
+When the viewer opens, use "Open BIN File" to select a data file. The plot displays channels A, B, C, and D (labelled in the interface as "Open BIN File", "Previous Frame", "Play", "Next Frame"). The horizontal axis is Time (ns), and the vertical axis is AD sample value. Use "Previous Frame" and "Next Frame" to browse individual waveforms. Drag the slider below the plot or click "Play" to view frames continuously.
+
+5. Troubleshooting
+- "Cannot find waveform_viewer.py": Check the script path. If the prompt shows a folder such as C:\Users\YourName>, do not run `python waveform_viewer.py` by itself unless the script is in that folder. Use the full-path command above.
+- "Cannot find BIN file": Check the complete BIN path and file name, and enclose the path in double quotation marks.
+- "No module named matplotlib": Run `python -m pip install matplotlib`. If multiple Python installations are present, use the same `python` command to install the dependency and start the viewer.
+- Chinese text appears as boxes: The viewer tries to use Microsoft YaHei, SimHei, or Noto Sans SC on Windows. Install one of these fonts if needed, then restart the viewer.
+
+Note: The viewer reads waveform data using the BIN frame format currently verified for this project. Synthetic BIN files are for visualization and testing. They are not measured data or calibrated ice-thickness results.
